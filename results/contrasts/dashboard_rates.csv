@@ -1,0 +1,43 @@
+context,task,cohort_n,eligible_n,declines
+any,Design,2765,871,57
+any,Implementation,2765,1389,255
+any,Review,2765,1186,111
+any,Debugging/refactoring,2765,1393,85
+any,Documentation,2765,1122,47
+any,Architecture exploration,2765,1046,38
+any,Communication,2765,494,17
+optional,Design,479,169,13
+optional,Implementation,479,251,37
+optional,Review,479,206,13
+optional,Debugging/refactoring,479,242,11
+optional,Documentation,479,186,6
+optional,Architecture exploration,479,185,5
+optional,Communication,479,78,2
+team_encouraged,Design,369,155,5
+team_encouraged,Implementation,369,219,25
+team_encouraged,Review,369,187,8
+team_encouraged,Debugging/refactoring,369,225,11
+team_encouraged,Documentation,369,204,4
+team_encouraged,Architecture exploration,369,165,3
+team_encouraged,Communication,369,86,3
+approved_guidance,Design,618,260,13
+approved_guidance,Implementation,618,423,81
+approved_guidance,Review,618,359,32
+approved_guidance,Debugging/refactoring,618,430,31
+approved_guidance,Documentation,618,320,15
+approved_guidance,Architecture exploration,618,316,12
+approved_guidance,Communication,618,140,7
+expected,Design,329,144,14
+expected,Implementation,329,246,47
+expected,Review,329,211,22
+expected,Debugging/refactoring,329,240,14
+expected,Documentation,329,187,8
+expected,Architecture exploration,329,184,9
+expected,Communication,329,85,2
+evaluated,Design,306,128,11
+evaluated,Implementation,306,218,59
+evaluated,Review,306,197,32
+evaluated,Debugging/refactoring,306,218,16
+evaluated,Documentation,306,194,12
+evaluated,Architecture exploration,306,172,9
+evaluated,Communication,306,86,2

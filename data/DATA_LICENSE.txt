@@ -1,0 +1,18 @@
+Stack Overflow Developer Survey 2026 public response data
+Copyright 2026 Stack Exchange, Inc.
+
+Source and accompanying schema:
+https://raw.githubusercontent.com/StackExchange/Survey/main/packages/archive/2026/README.md
+CSV download:
+https://media.githubusercontent.com/media/StackExchange/Survey/main/packages/archive/2026/survey_results_public.csv
+Database: Open Database License (ODbL) 1.0
+https://opendatacommons.org/licenses/odbl/1-0/
+Individual database contents: Database Contents License (DbCL) 1.0
+https://opendatacommons.org/licenses/dbcl/1-0/
+Publisher attribution and terms:
+https://github.com/StackExchange/Survey/blob/main/packages/archive/README.md#licence
+
+The original database terms apply to the public response CSV. Public sharing of a
+derivative database follows the ODbL share-alike and access requirements. The manuscript
+and aggregate results use these data and credit the original source. The accompanying
+scripts describe the transformations used in the analysis.

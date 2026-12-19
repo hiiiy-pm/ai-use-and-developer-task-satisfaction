@@ -1,0 +1,5 @@
+group,task,working_n,eligible_n,declines,decline_pct
+US employees,Implementation,2768,1389,255,18.3585313174946
+US employees,Debugging/refactoring,2768,1394,85,6.097560975609756
+Remaining respondents,Implementation,17452,5345,822,15.378858746492048
+Remaining respondents,Debugging/refactoring,17452,5100,303,5.9411764705882355

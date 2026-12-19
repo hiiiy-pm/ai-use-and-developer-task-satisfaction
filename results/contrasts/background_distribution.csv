@@ -1,0 +1,281 @@
+comparison,context,covariate,mean
+expected,optional,age_18-24 years old,0.09226361031518625
+expected,optional,age_25-34 years old,0.28767908309455587
+expected,optional,age_45-54 years old,0.19197707736389685
+expected,optional,age_55-64 years old,0.09111747851002866
+expected,optional,age_65 years or older,0.02521489971346705
+expected,optional,age_Prefer not to say,0.0040114613180515755
+expected,optional,age_Under 18 years old,0.0028653295128939827
+expected,optional,ic_Both people manager and individual contributor,0.1667621776504298
+expected,optional,ic_Individual contributor in a senior or staff-level role,0.3340974212034384
+expected,optional,ic_Missing,0.0040114613180515755
+expected,optional,ic_People manager,0.014326647564469915
+expected,optional,"org_1,000 to 4,999 employees",0.06131805157593123
+expected,optional,"org_10,000 or more employees",0.06532951289398281
+expected,optional,org_100 to 499 employees,0.13008595988538682
+expected,optional,"org_5,000 to 9,999 employees",0.027507163323782235
+expected,optional,org_500 to 999 employees,0.03495702005730659
+expected,optional,org_I don’t know,0.012034383954154728
+expected,optional,"org_Just me - I am a freelancer, sole proprietor, etc.",0.17478510028653296
+expected,optional,org_Less than 20 employees,0.28538681948424066
+expected,optional,org_Missing,0.0
+expected,optional,"emp_Independent contractor, freelancer, or self-employed",0.3031518624641834
+expected,optional,"ws_Hybrid (some in-person, leans heavy to flexibility)",0.12435530085959885
+expected,optional,"ws_Hybrid (some remote, leans heavy to in-person)",0.166189111747851
+expected,optional,ws_In-person,0.17363896848137536
+expected,optional,ws_Missing,0.002292263610315186
+expected,optional,"ws_Your choice (very flexible, you can come in when you want or just as needed)",0.1335243553008596
+expected,optional,role_AI/ML engineer,0.01833810888252149
+expected,optional,"role_Architect, software or solutions",0.08767908309455587
+expected,optional,role_Data engineer,0.01489971346704871
+expected,optional,role_DevOps engineer or professional,0.009742120343839542
+expected,optional,"role_Developer, back-end",0.12722063037249284
+expected,optional,"role_Developer, desktop or enterprise applications",0.05730659025787966
+expected,optional,"role_Developer, embedded applications or devices",0.03151862464183381
+expected,optional,"role_Developer, front-end",0.03553008595988539
+expected,optional,"role_Developer, mobile",0.026934097421203437
+expected,optional,role_OtherRole,0.19656160458452723
+expected,optional,ind_Banking/financial services,0.040687679083094556
+expected,optional,ind_Education,0.04699140401146132
+expected,optional,ind_Engineering services or applied R&D,0.04355300859598854
+expected,optional,ind_Fintech,0.03610315186246418
+expected,optional,ind_Healthcare,0.054441260744985676
+expected,optional,"ind_IT services, consulting, systems integration, or managed services",0.15472779369627507
+expected,optional,ind_Manufacturing,0.044126074498567334
+expected,optional,ind_Media or advertising services,0.025787965616045846
+expected,optional,"ind_Other, please specify",0.067621776504298
+expected,optional,ind_OtherInd,0.18853868194842408
+expected,optional,"ind_Retail, e-commerce, or consumer services",0.04699140401146132
+expected,optional,ind_Transportation or supply chain,0.02349570200573066
+expected,optional,cty_Australia,0.020630372492836675
+expected,optional,cty_Austria,0.017765042979942695
+expected,optional,cty_Belgium,0.012034383954154728
+expected,optional,cty_Brazil,0.02521489971346705
+expected,optional,cty_Canada,0.03667621776504298
+expected,optional,cty_Czech Republic,0.010315186246418338
+expected,optional,cty_France,0.03495702005730659
+expected,optional,cty_Germany,0.09627507163323783
+expected,optional,cty_India,0.045845272206303724
+expected,optional,cty_Israel,0.007449856733524355
+expected,optional,cty_Italy,0.03151862464183381
+expected,optional,cty_Netherlands,0.029226361031518624
+expected,optional,cty_Other,0.26876790830945557
+expected,optional,cty_Poland,0.018911174785100286
+expected,optional,cty_Portugal,0.009169054441260744
+expected,optional,cty_Spain,0.020630372492836675
+expected,optional,cty_Sweden,0.012607449856733524
+expected,optional,cty_Switzerland,0.021203438395415473
+expected,optional,cty_Ukraine,0.022349570200573064
+expected,optional,cty_United Kingdom of Great Britain and Northern Ireland,0.06131805157593123
+expected,optional,logexp,2.557496951052002
+expected,optional,exp_miss,0.007449856733524355
+expected,expected,age_18-24 years old,0.07667386609071274
+expected,expected,age_25-34 years old,0.3326133909287257
+expected,expected,age_45-54 years old,0.18250539956803455
+expected,expected,age_55-64 years old,0.04967602591792657
+expected,expected,age_65 years or older,0.012958963282937365
+expected,expected,age_Prefer not to say,0.0010799136069114472
+expected,expected,age_Under 18 years old,0.0010799136069114472
+expected,expected,ic_Both people manager and individual contributor,0.1587473002159827
+expected,expected,ic_Individual contributor in a senior or staff-level role,0.3833693304535637
+expected,expected,ic_Missing,0.0
+expected,expected,ic_People manager,0.0183585313174946
+expected,expected,"org_1,000 to 4,999 employees",0.11555075593952484
+expected,expected,"org_10,000 or more employees",0.13498920086393087
+expected,expected,org_100 to 499 employees,0.16630669546436286
+expected,expected,"org_5,000 to 9,999 employees",0.04643628509719223
+expected,expected,org_500 to 999 employees,0.06695464362850972
+expected,expected,org_I don’t know,0.00755939524838013
+expected,expected,"org_Just me - I am a freelancer, sole proprietor, etc.",0.03455723542116631
+expected,expected,org_Less than 20 employees,0.21382289416846653
+expected,expected,org_Missing,0.0
+expected,expected,"emp_Independent contractor, freelancer, or self-employed",0.12203023758099352
+expected,expected,"ws_Hybrid (some in-person, leans heavy to flexibility)",0.1511879049676026
+expected,expected,"ws_Hybrid (some remote, leans heavy to in-person)",0.19222462203023757
+expected,expected,ws_In-person,0.10151187904967603
+expected,expected,ws_Missing,0.0
+expected,expected,"ws_Your choice (very flexible, you can come in when you want or just as needed)",0.11447084233261338
+expected,expected,role_AI/ML engineer,0.02591792656587473
+expected,expected,"role_Architect, software or solutions",0.09719222462203024
+expected,expected,role_Data engineer,0.02159827213822894
+expected,expected,role_DevOps engineer or professional,0.016198704103671708
+expected,expected,"role_Developer, back-end",0.1900647948164147
+expected,expected,"role_Developer, desktop or enterprise applications",0.0367170626349892
+expected,expected,"role_Developer, embedded applications or devices",0.023758099352051837
+expected,expected,"role_Developer, front-end",0.03995680345572354
+expected,expected,"role_Developer, mobile",0.03995680345572354
+expected,expected,role_OtherRole,0.1652267818574514
+expected,expected,ind_Banking/financial services,0.052915766738660906
+expected,expected,ind_Education,0.024838012958963283
+expected,expected,ind_Engineering services or applied R&D,0.02591792656587473
+expected,expected,ind_Fintech,0.06587473002159827
+expected,expected,ind_Healthcare,0.06479481641468683
+expected,expected,"ind_IT services, consulting, systems integration, or managed services",0.1652267818574514
+expected,expected,ind_Manufacturing,0.026997840172786176
+expected,expected,ind_Media or advertising services,0.029157667386609073
+expected,expected,"ind_Other, please specify",0.07235421166306695
+expected,expected,ind_OtherInd,0.1468682505399568
+expected,expected,"ind_Retail, e-commerce, or consumer services",0.07019438444924406
+expected,expected,ind_Transportation or supply chain,0.029157667386609073
+expected,expected,cty_Australia,0.02267818574514039
+expected,expected,cty_Austria,0.011879049676025918
+expected,expected,cty_Belgium,0.011879049676025918
+expected,expected,cty_Brazil,0.01511879049676026
+expected,expected,cty_Canada,0.04859611231101512
+expected,expected,cty_Czech Republic,0.024838012958963283
+expected,expected,cty_France,0.03455723542116631
+expected,expected,cty_Germany,0.09935205183585313
+expected,expected,cty_India,0.03023758099352052
+expected,expected,cty_Israel,0.01079913606911447
+expected,expected,cty_Italy,0.019438444924406047
+expected,expected,cty_Netherlands,0.026997840172786176
+expected,expected,cty_Other,0.17926565874730022
+expected,expected,cty_Poland,0.029157667386609073
+expected,expected,cty_Portugal,0.01511879049676026
+expected,expected,cty_Spain,0.02267818574514039
+expected,expected,cty_Sweden,0.02267818574514039
+expected,expected,cty_Switzerland,0.017278617710583154
+expected,expected,cty_Ukraine,0.03455723542116631
+expected,expected,cty_United Kingdom of Great Britain and Northern Ireland,0.04967602591792657
+expected,expected,logexp,2.5395877654519996
+expected,expected,exp_miss,0.0032397408207343412
+evaluated,optional,age_18-24 years old,0.09226361031518625
+evaluated,optional,age_25-34 years old,0.28767908309455587
+evaluated,optional,age_45-54 years old,0.19197707736389685
+evaluated,optional,age_55-64 years old,0.09111747851002866
+evaluated,optional,age_65 years or older,0.02521489971346705
+evaluated,optional,age_Prefer not to say,0.0040114613180515755
+evaluated,optional,age_Under 18 years old,0.0028653295128939827
+evaluated,optional,ic_Both people manager and individual contributor,0.1667621776504298
+evaluated,optional,ic_Individual contributor in a senior or staff-level role,0.3340974212034384
+evaluated,optional,ic_Missing,0.0040114613180515755
+evaluated,optional,ic_People manager,0.014326647564469915
+evaluated,optional,"org_1,000 to 4,999 employees",0.06131805157593123
+evaluated,optional,"org_10,000 or more employees",0.06532951289398281
+evaluated,optional,org_100 to 499 employees,0.13008595988538682
+evaluated,optional,"org_5,000 to 9,999 employees",0.027507163323782235
+evaluated,optional,org_500 to 999 employees,0.03495702005730659
+evaluated,optional,org_I don’t know,0.012034383954154728
+evaluated,optional,"org_Just me - I am a freelancer, sole proprietor, etc.",0.17478510028653296
+evaluated,optional,org_Less than 20 employees,0.28538681948424066
+evaluated,optional,org_Missing,0.0
+evaluated,optional,"emp_Independent contractor, freelancer, or self-employed",0.3031518624641834
+evaluated,optional,"ws_Hybrid (some in-person, leans heavy to flexibility)",0.12435530085959885
+evaluated,optional,"ws_Hybrid (some remote, leans heavy to in-person)",0.166189111747851
+evaluated,optional,ws_In-person,0.17363896848137536
+evaluated,optional,ws_Missing,0.002292263610315186
+evaluated,optional,"ws_Your choice (very flexible, you can come in when you want or just as needed)",0.1335243553008596
+evaluated,optional,role_AI/ML engineer,0.01833810888252149
+evaluated,optional,"role_Architect, software or solutions",0.08767908309455587
+evaluated,optional,role_Data engineer,0.01489971346704871
+evaluated,optional,role_DevOps engineer or professional,0.009742120343839542
+evaluated,optional,"role_Developer, back-end",0.12722063037249284
+evaluated,optional,"role_Developer, desktop or enterprise applications",0.05730659025787966
+evaluated,optional,"role_Developer, embedded applications or devices",0.03151862464183381
+evaluated,optional,"role_Developer, front-end",0.03553008595988539
+evaluated,optional,"role_Developer, mobile",0.026934097421203437
+evaluated,optional,role_OtherRole,0.19656160458452723
+evaluated,optional,ind_Banking/financial services,0.040687679083094556
+evaluated,optional,ind_Education,0.04699140401146132
+evaluated,optional,ind_Engineering services or applied R&D,0.04355300859598854
+evaluated,optional,ind_Fintech,0.03610315186246418
+evaluated,optional,ind_Healthcare,0.054441260744985676
+evaluated,optional,"ind_IT services, consulting, systems integration, or managed services",0.15472779369627507
+evaluated,optional,ind_Manufacturing,0.044126074498567334
+evaluated,optional,ind_Media or advertising services,0.025787965616045846
+evaluated,optional,"ind_Other, please specify",0.067621776504298
+evaluated,optional,ind_OtherInd,0.18853868194842408
+evaluated,optional,"ind_Retail, e-commerce, or consumer services",0.04699140401146132
+evaluated,optional,ind_Transportation or supply chain,0.02349570200573066
+evaluated,optional,cty_Australia,0.020630372492836675
+evaluated,optional,cty_Austria,0.017765042979942695
+evaluated,optional,cty_Belgium,0.012034383954154728
+evaluated,optional,cty_Brazil,0.02521489971346705
+evaluated,optional,cty_Canada,0.03667621776504298
+evaluated,optional,cty_Czech Republic,0.010315186246418338
+evaluated,optional,cty_France,0.03495702005730659
+evaluated,optional,cty_Germany,0.09627507163323783
+evaluated,optional,cty_India,0.045845272206303724
+evaluated,optional,cty_Israel,0.007449856733524355
+evaluated,optional,cty_Italy,0.03151862464183381
+evaluated,optional,cty_Netherlands,0.029226361031518624
+evaluated,optional,cty_Other,0.26876790830945557
+evaluated,optional,cty_Poland,0.018911174785100286
+evaluated,optional,cty_Portugal,0.009169054441260744
+evaluated,optional,cty_Spain,0.020630372492836675
+evaluated,optional,cty_Sweden,0.012607449856733524
+evaluated,optional,cty_Switzerland,0.021203438395415473
+evaluated,optional,cty_Ukraine,0.022349570200573064
+evaluated,optional,cty_United Kingdom of Great Britain and Northern Ireland,0.06131805157593123
+evaluated,optional,logexp,2.557496951052002
+evaluated,optional,exp_miss,0.007449856733524355
+evaluated,evaluated,age_18-24 years old,0.043478260869565216
+evaluated,evaluated,age_25-34 years old,0.34782608695652173
+evaluated,evaluated,age_45-54 years old,0.1636828644501279
+evaluated,evaluated,age_55-64 years old,0.05754475703324808
+evaluated,evaluated,age_65 years or older,0.015345268542199489
+evaluated,evaluated,age_Prefer not to say,0.0025575447570332483
+evaluated,evaluated,age_Under 18 years old,0.0
+evaluated,evaluated,ic_Both people manager and individual contributor,0.11764705882352941
+evaluated,evaluated,ic_Individual contributor in a senior or staff-level role,0.41687979539641945
+evaluated,evaluated,ic_Missing,0.0025575447570332483
+evaluated,evaluated,ic_People manager,0.008951406649616368
+evaluated,evaluated,"org_1,000 to 4,999 employees",0.170076726342711
+evaluated,evaluated,"org_10,000 or more employees",0.2506393861892583
+evaluated,evaluated,org_100 to 499 employees,0.19309462915601022
+evaluated,evaluated,"org_5,000 to 9,999 employees",0.08184143222506395
+evaluated,evaluated,org_500 to 999 employees,0.08312020460358056
+evaluated,evaluated,org_I don’t know,0.008951406649616368
+evaluated,evaluated,"org_Just me - I am a freelancer, sole proprietor, etc.",0.026854219948849106
+evaluated,evaluated,org_Less than 20 employees,0.07033248081841433
+evaluated,evaluated,org_Missing,0.0012787723785166241
+evaluated,evaluated,"emp_Independent contractor, freelancer, or self-employed",0.07800511508951406
+evaluated,evaluated,"ws_Hybrid (some in-person, leans heavy to flexibility)",0.15089514066496162
+evaluated,evaluated,"ws_Hybrid (some remote, leans heavy to in-person)",0.21739130434782608
+evaluated,evaluated,ws_In-person,0.08439897698209718
+evaluated,evaluated,ws_Missing,0.0
+evaluated,evaluated,"ws_Your choice (very flexible, you can come in when you want or just as needed)",0.10869565217391304
+evaluated,evaluated,role_AI/ML engineer,0.021739130434782608
+evaluated,evaluated,"role_Architect, software or solutions",0.07033248081841433
+evaluated,evaluated,role_Data engineer,0.023017902813299233
+evaluated,evaluated,role_DevOps engineer or professional,0.020460358056265986
+evaluated,evaluated,"role_Developer, back-end",0.2391304347826087
+evaluated,evaluated,"role_Developer, desktop or enterprise applications",0.029411764705882353
+evaluated,evaluated,"role_Developer, embedded applications or devices",0.0076726342710997444
+evaluated,evaluated,"role_Developer, front-end",0.04859335038363171
+evaluated,evaluated,"role_Developer, mobile",0.04859335038363171
+evaluated,evaluated,role_OtherRole,0.13938618925831203
+evaluated,evaluated,ind_Banking/financial services,0.0959079283887468
+evaluated,evaluated,ind_Education,0.016624040920716114
+evaluated,evaluated,ind_Engineering services or applied R&D,0.017902813299232736
+evaluated,evaluated,ind_Fintech,0.08439897698209718
+evaluated,evaluated,ind_Healthcare,0.05370843989769821
+evaluated,evaluated,"ind_IT services, consulting, systems integration, or managed services",0.15217391304347827
+evaluated,evaluated,ind_Manufacturing,0.021739130434782608
+evaluated,evaluated,ind_Media or advertising services,0.024296675191815855
+evaluated,evaluated,"ind_Other, please specify",0.06265984654731457
+evaluated,evaluated,ind_OtherInd,0.11381074168797954
+evaluated,evaluated,"ind_Retail, e-commerce, or consumer services",0.07289002557544758
+evaluated,evaluated,ind_Transportation or supply chain,0.028132992327365727
+evaluated,evaluated,cty_Australia,0.020460358056265986
+evaluated,evaluated,cty_Austria,0.0025575447570332483
+evaluated,evaluated,cty_Belgium,0.008951406649616368
+evaluated,evaluated,cty_Brazil,0.03580562659846547
+evaluated,evaluated,cty_Canada,0.058823529411764705
+evaluated,evaluated,cty_Czech Republic,0.017902813299232736
+evaluated,evaluated,cty_France,0.029411764705882353
+evaluated,evaluated,cty_Germany,0.04603580562659847
+evaluated,evaluated,cty_India,0.07033248081841433
+evaluated,evaluated,cty_Israel,0.011508951406649617
+evaluated,evaluated,cty_Italy,0.00639386189258312
+evaluated,evaluated,cty_Netherlands,0.021739130434782608
+evaluated,evaluated,cty_Other,0.1969309462915601
+evaluated,evaluated,cty_Poland,0.03836317135549872
+evaluated,evaluated,cty_Portugal,0.011508951406649617
+evaluated,evaluated,cty_Spain,0.030690537084398978
+evaluated,evaluated,cty_Sweden,0.01278772378516624
+evaluated,evaluated,cty_Switzerland,0.01278772378516624
+evaluated,evaluated,cty_Ukraine,0.030690537084398978
+evaluated,evaluated,cty_United Kingdom of Great Britain and Northern Ireland,0.05115089514066496
+evaluated,evaluated,logexp,2.612087558080668
+evaluated,evaluated,exp_miss,0.0025575447570332483

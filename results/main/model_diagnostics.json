@@ -1,0 +1,12 @@
+{
+  "sample_n": 6364,
+  "OLS_predictions_crosscheck_maxerror": 5.300967997889927e-14,
+  "design_columns": 92,
+  "design_rank": 92,
+  "primary_contrasts": [
+    "evaluated_vs_optional",
+    "expected_vs_optional"
+  ],
+  "selection": "useful tasks with observed satisfaction; association only",
+  "IPW_ESS": 6362.663620656153
+}

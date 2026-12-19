@@ -1,0 +1,36 @@
+task,context,context_n,qualified,main_qualified,all7_main,-2,-1,0,1,2
+Design,optional,3130,1229,1051,367,17,45,182,525,460
+Design,team_encouraged,1723,714,621,197,5,25,132,318,234
+Design,approved_guidance,2600,1067,986,355,11,40,182,471,363
+Design,expected,1273,571,531,201,18,34,93,255,171
+Design,evaluated,1103,480,453,206,8,28,76,212,156
+Implementation,optional,3130,1791,1745,367,50,161,247,730,603
+Implementation,team_encouraged,1723,1111,1091,197,46,98,145,438,384
+Implementation,approved_guidance,2600,1857,1820,355,79,225,209,702,642
+Implementation,expected,1273,944,926,201,83,128,97,326,310
+Implementation,evaluated,1103,789,782,206,82,101,63,252,291
+Review,optional,3130,1467,1244,367,13,49,284,630,491
+Review,team_encouraged,1723,934,797,197,13,37,144,428,312
+Review,approved_guidance,2600,1553,1390,355,36,82,240,668,527
+Review,expected,1273,793,709,201,22,57,132,330,252
+Review,evaluated,1103,711,634,206,20,63,98,267,263
+Debugging/refactoring,optional,3130,1753,1450,367,22,57,208,772,694
+Debugging/refactoring,team_encouraged,1723,1070,908,197,14,30,144,447,435
+Debugging/refactoring,approved_guidance,2600,1775,1577,355,35,79,209,716,736
+Debugging/refactoring,expected,1273,889,802,201,22,44,106,367,350
+Debugging/refactoring,evaluated,1103,776,691,206,21,51,79,291,334
+Documentation,optional,3130,1504,1228,367,6,27,211,534,726
+Documentation,team_encouraged,1723,995,836,197,6,18,127,400,444
+Documentation,approved_guidance,2600,1510,1335,355,17,36,185,517,755
+Documentation,expected,1273,777,692,201,10,14,113,271,369
+Documentation,evaluated,1103,714,634,206,9,26,65,226,388
+Architecture exploration,optional,3130,1386,1157,367,10,30,208,639,499
+Architecture exploration,team_encouraged,1723,893,767,197,8,20,143,412,310
+Architecture exploration,approved_guidance,2600,1403,1275,355,15,45,193,610,540
+Architecture exploration,expected,1273,729,671,201,7,30,110,336,246
+Architecture exploration,evaluated,1103,665,605,206,12,24,80,279,270
+Communication,optional,3130,751,642,367,6,13,124,324,284
+Communication,team_encouraged,1723,456,404,197,4,8,99,203,142
+Communication,approved_guidance,2600,732,665,355,5,16,128,329,254
+Communication,expected,1273,382,363,201,6,15,78,167,116
+Communication,evaluated,1103,368,334,206,4,7,86,142,129

@@ -1,0 +1,7 @@
+numpy==2.3.2
+pandas==2.3.2
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+Pillow==13.0.0
+fonttools==4.68.0

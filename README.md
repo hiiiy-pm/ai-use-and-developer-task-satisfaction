@@ -1,6 +1,6 @@
 # Reported Organizational AI Use and Within-Developer Differences in Task Satisfaction
 
-Yijia Zhang, Yongye Huang and Zhining Wang
+Yijia Zhang, Yongye Huang, Yiting Guo and Zhining Wang
 
 Code and aggregate results for the within-developer analysis of the 2026 Stack Overflow Developer Survey.
 

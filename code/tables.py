@@ -213,6 +213,24 @@ def make_tables(results, tabdir):
                    "WorkflowPct": f"{100*linked.code_more/linked.n:.1f}",
                    "WorkflowStrictN": str(strict_n), "WorkflowStrictMore": str(strict_more),
                    "WorkflowStrictPct": f"{100*strict_more/strict_n:.1f}"})
+    comm = pd.read_csv(r / "matched_tasks.csv").query(
+        "group == 'all' and context == 'any' and reference == 'Communication'"
+    ).iloc[0]
+    link = pd.read_csv(r / "link_sensitivity.csv").query("model == 'logit_subset'").set_index("context")
+    direction = pd.read_csv(r / "workflow_direction.csv").iloc[0]
+    macros.update({
+        "CommMarginal": f"{comm.marginal_gap_pp:.2f}",
+        "CommPaired": f"{comm.gap_pp:.2f}",
+        "CommN": f"{int(comm.n):,}",
+        "LinkN": f"{int(link.loc['expected', 'n']):,}",
+        "LinkExpected": f"{link.loc['expected', 'estimate_pp']:.2f}",
+        "LinkEvaluated": f"{link.loc['evaluated', 'estimate_pp']:.2f}",
+        "CurrentOnly": f"{int(direction.current_only_both):,}",
+        "DirectionN": f"{int(direction.n):,}",
+        "DirectionDelta": f"{direction.estimate_pp:.2f}",
+        "DirectionLo": f"{direction.lo_pp:.2f}",
+        "DirectionHi": f"{direction.hi_pp:.2f}",
+    })
     (tabdir / "estimates.tex").write_text(
         "".join("\\newcommand{\\" + key + "}{" + value + "}\n" for key, value in macros.items()),
         encoding="utf8",

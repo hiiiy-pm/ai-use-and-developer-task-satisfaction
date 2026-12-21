@@ -1,5 +1,6 @@
 import numpy as np
 import pandas as pd
+from scipy.special import expit
 from scipy.stats import norm, t
 
 
@@ -68,6 +69,76 @@ def _component_means(frame, x, contexts, out):
     result = pd.DataFrame(rows)
     result.to_csv(out / "standardized_components.csv", index=False)
     return result.set_index("context")
+
+
+def _logit_fit(x, y):
+    """Fit a logit mean for a binary outcome or a developer's fraction of declines."""
+    beta = np.zeros(x.shape[1])
+    for _ in range(100):
+        eta = x @ beta
+        p = expit(eta)
+        score = x.T @ (y - p)
+        information = (x.T * (p * (1 - p))) @ x
+        if np.max(np.abs(score)) < 1e-8:
+            influence = np.linalg.solve(information, x.T * (y - p))
+            return beta, influence * np.sqrt(len(x) / (len(x) - x.shape[1]))
+        step = np.linalg.solve(information, score)
+        loss = np.sum(np.logaddexp(0, eta) - y * eta)
+        for _ in range(30):
+            trial = x @ (beta + step)
+            if np.sum(np.logaddexp(0, trial) - y * trial) <= loss + 1e-10:
+                break
+            step *= 0.5
+        else:
+            raise ArithmeticError("Logit step did not reduce the loss")
+        beta += step
+    raise ArithmeticError("Logit score equations did not converge")
+
+
+def _link_sensitivity(a, design, contexts, out):
+    # These three sparse levels have no declines on at least one outcome.
+    keep = a.OrgSize.notna() & a.WorkSetting.notna() & a.AIDaily.fillna("").ne("None")
+    subset = design.loc[keep]
+    subset = subset.loc[:, subset.nunique().gt(1) | subset.columns.isin(["const"])]
+    rows = []
+    for model, d in [("linear_full", design), ("linear_subset", subset), ("logit_subset", subset)]:
+        x = d.to_numpy(float)
+        y = a.loc[d.index, ["harm_impl", "harm_oth"]].to_numpy(float)
+        n, k = x.shape
+        assert np.linalg.matrix_rank(x) == k
+        if model == "logit_subset":
+            fits = [_logit_fit(x, response) for response in y.T]
+        else:
+            beta, left, residual, _ = _fit(d, y)
+            fits = [(b, left * e) for b, e in zip(beta.T, residual.T)]
+        for context in ("optional", "expected", "evaluated"):
+            z = x.copy()
+            for name in contexts[1:]:
+                z[:, d.columns.get_loc(name)] = float(name == context)
+            rates, scores, outside = [], [], []
+            for b, influence in fits:
+                if model == "logit_subset":
+                    pred = expit(z @ b)
+                    gradient = (pred * (1 - pred)) @ z / n
+                else:
+                    pred = z @ b
+                    gradient = z.mean(axis=0)
+                rates.append(pred.mean())
+                scores.append(gradient @ influence)
+                outside.append(int(np.sum((pred < -1e-10) | (pred > 1 + 1e-10))))
+            # Paired scores retain covariance across tasks and across contexts.
+            gap = rates[0] - rates[1]
+            score = scores[0] - scores[1]
+            if context == "optional":
+                baseline, base_score = gap, score
+            estimate = 100 * (gap - baseline)
+            se = 100 * np.linalg.norm(score - base_score)
+            half = t.ppf(.975, n - k) * se
+            rows.append(dict(model=model, context=context, n=n, rank=k, implementation=rates[0],
+                             reference=rates[1], outside_implementation=outside[0],
+                             outside_reference=outside[1], gap_pp=100*gap, estimate_pp=estimate,
+                             se_pp=se, lo_pp=estimate-half, hi_pp=estimate+half))
+    pd.DataFrame(rows).to_csv(out / "link_sensitivity.csv", index=False)
 
 
 def _task_pairs(frame, eligibility, score, tasks, contexts, us, main_rows, out):
@@ -204,6 +275,7 @@ def compare_tasks(g, out):
     assert (counts.all_declined + counts.none_declined == counts.tied).all()
     counts.to_csv(out / "paired_responses.csv", index=False)
     levels = _component_means(a, x, contexts, out)
+    _link_sensitivity(a, x, contexts, out)
     rows = []
     for label, y in [("main", diff), ("implementation_only_in_pair", forward),
                      ("reference_only_in_pair", reverse)]:

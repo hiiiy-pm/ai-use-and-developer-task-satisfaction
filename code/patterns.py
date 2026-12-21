@@ -103,6 +103,19 @@ def _expectations(a, x, out):
         if area == "familiar":
             masks["equal_usefulness"] = base & a.use_Implementation.eq(use_d)
             masks["current_both"] = base & current_i & current_d
+            direction_i = (more_i + less_i).eq(1)
+            direction_d = (more_d + less_d).eq(1)
+            explicit = base & direction_i & direction_d
+            current_only = base & ~direction_i & ~direction_d
+            delta = (more_i - more_d).loc[explicit]
+            # With explicit directions on both tasks the decrease contrast is its negative.
+            assert np.array_equal(delta, (less_d - less_i).loc[explicit])
+            result = _contrast(design.loc[explicit], delta, tests, "explicit_more", "delta")[0]
+            result.update(eligible_n=int(base.sum()), current_only_both=int(current_only.sum()),
+                          one_direction=int((base & (direction_i ^ direction_d)).sum()),
+                          implementation_only=int((explicit & impl & ~debug).sum()),
+                          neither=int((explicit & ~impl & ~debug).sum()))
+            pd.DataFrame([result]).to_csv(out / "workflow_direction.csv", index=False)
         # Require no decline on any eligible reference task, including debugging.
         strict = base & impl & a.harm_oth.eq(0)
         assert not (strict & debug).any()

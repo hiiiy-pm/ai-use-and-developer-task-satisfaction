@@ -1,0 +1,2 @@
+model,outcome,contrast,n,rank,estimate_pp,se_pp,lo_pp,hi_pp,p,eligible_n,current_only_both,one_direction,implementation_only,neither
+explicit_more,delta,implementation_only_vs_neither,1407,95,-4.8697161415559895,3.0340904359564607,-10.821915141060993,1.082482857949013,0.10873439188404706,5012,2747,858,139,1184

@@ -54,6 +54,43 @@ Columns ending in `_pp` and the estimates in `contrasts/contrasts.csv` and `cont
 
 The script generates five vector PDFs in `output/figures` and thirteen editable table fragments (Tables 5–14 and A.1–A.3) plus `estimates.tex` in `output/tables`. To recompile the paper with regenerated assets, place these files next to `main.tex` from the LaTeX source archive and run pdfLaTeX three times. Tables 1–4 describe prior work, sampling, measures and analytical comparisons and are authored in the main source. Use the counts above to check the output before interpreting the models.
 
+## Paired estimates and sensitivity analyses
+
+### What the task denominators change
+
+In `contrasts/matched_tasks.csv`, select `group = all`, `context = any` and `reference = Communication`. Subtracting the two task rates (1,077/6,734 for implementation and 85/2,827 for communication) gives 12.99 percentage points. Among the 2,520 developers eligible for both, 202 reported a decline only for implementation, 32 only for communication, 40 for both and 2,246 for neither. The paired gap is 100 × (202 − 32)/2,520 = 6.75 points (95% CI 5.59 to 7.91). Each separate rate describes the eligible population for that task. Pairing restricts the comparison to their intersection and reveals how many developers reported a decline on just one task. It does not eliminate selection into that intersection.
+
+### Bounded predictions for the two components of the gap
+
+The main model estimates differences in mean gaps. Its linear component models can yield individual predictions outside the unit interval. When all 6,364 developers were assigned the optional-use category for standardization, 753 implementation and 966 other-task predictions fell below zero, allowing a numerical tolerance of 10⁻¹⁰.
+
+We fitted a binary logit model for the implementation decline indicator and a fractional logit model for each developer's share of other eligible tasks with a decline. Both use the original covariates and give each developer equal weight. Three sparse covariate levels had no declines on at least one outcome, leading to separation. For this check we excluded two respondents missing organization size, five missing work setting and one reporting the literal category `None` for `AIDaily`. The last is a valid response. Missing daily-use responses remained eligible. We refitted the linear models on the same 6,356 people to distinguish changes in sample from changes in model.
+
+We assigned each context in turn to every developer, held their other covariates fixed and averaged each model's predictions. We subtracted the other-task mean from the implementation mean, then subtracted the optional-use gap. The table reports differences in percentage points with pointwise 95% intervals.
+
+| Component models | Developers | Expected vs. optional | Evaluated vs. optional |
+| --- | ---: | ---: | ---: |
+| Linear, full sample | 6,364 | 5.21 [2.54, 7.88] | 5.87 [2.82, 8.93] |
+| Linear, restricted sample | 6,356 | 5.18 [2.51, 7.85] | 5.83 [2.78, 8.89] |
+| Binary and fractional logit, restricted sample | 6,356 | 5.22 [2.56, 7.89] | 5.96 [2.75, 9.16] |
+
+In `contrasts/link_sensitivity.csv`, `implementation` and `reference` are standardized proportions. The two `outside_` columns count predictions outside [0, 1]. `gap_pp` is the difference within a context and `estimate_pp` is its change from optional use. The optional row compares the gap with itself. With the empirical covariates held fixed, we used the delta method and combined each developer's HC1 influence contributions across both outcomes and contexts before calculating the standard error. The t critical value uses sample size minus model rank. The two sets of restricted estimates are close, and all logit predictions lie within [0, 1].
+
+### Explicit expectations for both workflows
+
+Of the 5,428 eligible implementation and debugging pairs in the five contexts, 5,012 supplied usable answers for both familiar code generation and debugging. For 2,747, both answers indicated current use alone. Another 858 specified a direction for one workflow. The remaining 1,407 selected more or less use for each workflow, with or without a current-use selection. The exclusions for contradictory or inapplicable responses are the same as in Table 14. Current use alone leaves direction unknown.
+
+We refitted the Table 14 model for greater use in these 1,407 respondents. The outcome subtracts the debugging indicator from the familiar-generation indicator. The contrast compares 139 developers with a decline only for implementation in this pair against 1,184 with neither decline. The model retains both other decline patterns, the organizational contexts, the original covariates and the debugging usefulness indicator.
+
+| Responses included | Developers | Adjusted contrast in percentage points [95% CI] |
+| --- | ---: | ---: |
+| All usable pairs, including current use alone | 5,012 | 0.54 [−3.42, 4.51] |
+| Explicit direction for both workflows | 1,407 | −4.87 [−10.82, 1.08] |
+
+The first estimate is in `contrasts/pattern_estimates.csv` (`familiar_more`, `delta`). The second is in `contrasts/workflow_direction.csv` with the selection counts, model rank, HC1 standard error and unadjusted two-sided p value. With two explicit directions, the contrast for less use is exactly the negative of the contrast for more use. The sign changes across samples, both intervals include zero and the restricted interval allows a sizeable negative difference. Selection on willingness to specify a direction limits generalization. Neither estimate establishes equivalence or predicts actual use. The descriptive count of 156 out of 555 refers to all usable pairs with an implementation-only decline.
+
+These sensitivity analyses were exploratory. They leave the primary estimates and the Holm families in Tables 7 and 14 unchanged.
+
 ## Interpreting the exploratory comparisons
 
 The two primary organizational contrasts are unchanged. The following analyses examine observable implications of different explanations. They were developed with access to the responses, including the binary avoidance interaction. They do not establish temporal ordering, psychological mediation or policy effects.

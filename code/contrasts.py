@@ -1,5 +1,3 @@
-"""Estimate paired changes in the reference task and sample."""
-
 import numpy as np
 import pandas as pd
 from scipy.linalg import pinvh

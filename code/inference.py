@@ -1,5 +1,3 @@
-"""Compute geographic, task and eligibility contrasts, overlap statistics and Holm adjustments."""
-
 import numpy as np
 import pandas as pd
 from scipy.stats import t
@@ -113,7 +111,6 @@ def estimate_inference(g, main, out):
         }
     ).to_csv(out / "task_interactions.csv", index=False)
 
-    # Context prediction is used only to describe support in the two groups.
     # The overlap envelope is the intersection of the two central 90% ranges.
     bg = pd.concat(
         [v for k, v in g["blocks"].items() if k not in ["ai_freq", "usefulness"]], axis=1
@@ -198,7 +195,6 @@ def estimate_inference(g, main, out):
         out / "background_distribution.csv", index=False
     )
 
-    # The eligibility interactions use the primary model design.
     all_seven = a.n_oth.eq(6)
     rows = []
     for label, modifier in [("all7", all_seven), ("count", a.n_oth - a.n_oth.mean())]:

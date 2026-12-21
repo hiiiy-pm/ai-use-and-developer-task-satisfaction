@@ -1,5 +1,3 @@
-"""Estimate the within-developer gap and sensitivity models."""
-
 import json
 
 import numpy as np
@@ -642,7 +640,6 @@ def fit_models(survey, out):
     (out / "model_summary.json").write_text(
         json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf8"
     )
-    # Post hoc sensitivity analyses vary covariate adjustment and task eligibility.
     checks = []
 
     def savecheck(name, r, n):
@@ -694,7 +691,6 @@ def fit_models(survey, out):
         ]
     ).to_csv(out / "direct_contrast.csv", index=False)
     pd.concat(checks, ignore_index=True).to_csv(out / "composition_checks.csv", index=False)
-    # Compare fitted values with a direct least-squares solution.
     b2 = np.linalg.lstsq(xx, a.D.to_numpy(), rcond=None)[0]
     assert np.max(np.abs(xx @ b - xx @ b2)) < 1e-7
     assert a.D.between(-1, 1).all() and a.ResponseId.is_unique

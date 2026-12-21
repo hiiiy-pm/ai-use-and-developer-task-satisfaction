@@ -1,5 +1,3 @@
-"""Write the estimates and editable statistical tables used by the manuscript."""
-
 import pandas as pd
 
 LAYOUT = {

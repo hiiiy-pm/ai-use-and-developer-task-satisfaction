@@ -1,5 +1,3 @@
-"""Recount the sample and task denominators directly from the public response file."""
-
 import csv
 from collections import Counter
 
@@ -175,8 +173,6 @@ def count_responses(source):
 
 
 def verify(summary):
-    """Compare independent counts with the survey denominators used in the study."""
-
     def check(actual, expected):
         for key, value in expected.items():
             if actual.get(key) != value:

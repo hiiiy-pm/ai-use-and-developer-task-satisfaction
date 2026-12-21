@@ -1,5 +1,3 @@
-"""Tabulate joint task responses and compare definitions of the reference tasks."""
-
 import numpy as np
 import pandas as pd
 from scipy.stats import norm, t
@@ -51,7 +49,6 @@ def _component_means(frame, x, contexts, out):
     design[contexts[1:]] = np.vstack([np.zeros(len(contexts)-1), np.eye(len(contexts)-1)])
     means = design.to_numpy() @ beta
     assert np.all((means > 0) & (means < 1))
-    # The same respondents supply both outcomes and all standardized predictions.
     impact = (design.to_numpy() @ left)[:, :, None] * e[None, :, :] / means[:, None, :]
     log_gap = impact[:, :, 0] - impact[:, :, 1]
     rows = []
@@ -74,7 +71,6 @@ def _component_means(frame, x, contexts, out):
 
 
 def _task_pairs(frame, eligibility, score, tasks, contexts, us, main_rows, out):
-    """Compare separate denominators with matched observations from the same people."""
     # Reconstruct the public dashboard filters separately from study eligibility.
     pay = pd.to_numeric(frame.ConvertedCompYearly, errors="coerce")
     cohort = us & ~pay.gt(2_000_000).to_numpy()
@@ -93,7 +89,6 @@ def _task_pairs(frame, eligibility, score, tasks, contexts, us, main_rows, out):
     stats = pd.DataFrame(dashboard, columns=["context", "task", "cohort_n", "eligible_n",
                                              "declines"])
     stats.to_csv(out / "dashboard_rates.csv", index=False)
-    # The reference activity is fixed within each comparison. Each person enters once.
     all_rows = np.ones(len(frame), bool)
     for key, pop in [("all", all_rows), ("us_employees", us), ("remainder", ~us),
                      ("dashboard", cohort & ~no_use)]:
@@ -137,7 +132,6 @@ def _task_pairs(frame, eligibility, score, tasks, contexts, us, main_rows, out):
         "implementation_declines", "reference_n", "reference_declines", "marginal_gap_pp",
         "possible_min_pp", "possible_max_pp"])
     by_pair.to_csv(out / "matched_tasks.csv", index=False)
-    # Membership in the present study depends on its own task and context rules.
     main = np.zeros(len(frame), dtype=bool)
     main[main_rows] = True
     scopes = [("working", all_rows, cohort), ("implementation", eligibility[:, 1],
@@ -171,7 +165,6 @@ def compare_tasks(g, out):
         "improved_pct"])
     ratings.to_csv(out / "satisfaction_by_task.csv", index=False)
 
-    # The public US analysis is a subset of this survey. Keep the two parts disjoint.
     us = (p.Employment.eq("Employed") & p.Country.eq("United States of America")).to_numpy()
     _task_pairs(p, eligible, satisfaction, tasks, contexts, us, ix, out)
     comparisons = []
@@ -237,11 +230,9 @@ def compare_tasks(g, out):
     rows.extend(_contrasts(set_x, diff, "task_sets"))
     rows.extend(_contrasts(set_x.loc[shared], diff[shared], "shared_sets"))
 
-    # Compare only tasks with the same usefulness level as implementation.
     matched = ok & (useful[ix][:, oth] == useful[ix, 1, None])
     keep = matched.any(axis=1)
     same_rank = (matched * g["H"][ix][:, oth]).sum(axis=1)[keep] / matched.sum(axis=1)[keep]
-    # Hold the original covariates and population fixed for the first two fits.
     rows.extend(_contrasts(x.loc[keep], diff[keep], "rating_subset"))
     rows.extend(_contrasts(x.loc[keep], impl[keep] - same_rank, "rating_matched"))
     rows.extend(_contrasts(x.loc[keep], other[keep] - same_rank, "rating_change"))
@@ -273,7 +264,6 @@ def compare_tasks(g, out):
     groups = pd.DataFrame(components)
     wide = groups.pivot(index=["spec", "context"], columns="outcome", values="estimate_pp")
     assert np.allclose(wide.implementation - wide.reference, wide.gap)
-    # Distinct people supply the two estimates for each subgroup difference.
     changes = []
     for (c, measure), d in groups.groupby(["context", "outcome"]):
         d = d.set_index("spec")

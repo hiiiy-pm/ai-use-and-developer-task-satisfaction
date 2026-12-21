@@ -1,5 +1,3 @@
-"""Examine observable implications of competing accounts of the task gap."""
-
 import numpy as np
 import pandas as pd
 from scipy.stats import t
@@ -54,7 +52,6 @@ def _avoidance(a, x, out):
                                     skill_context=(skill & high).astype(float))
     rows.extend(_contrast(binary, f.D, {"skills_vs_all": {"skill_context": 1}},
                           "binary", "gap"))
-    # A single comparator and identical positive usefulness ratings within each person.
     debug = f["sat_Debugging/refactoring"]
     subset = debug.notna() & f["use_Debugging/refactoring"].eq(f.use_Implementation)
     restricted = design.loc[subset]
@@ -62,7 +59,6 @@ def _avoidance(a, x, out):
     fixed = {"skills_vs_other_level": {"skills": 1, "other": -1,
              "skill_context": high[subset].mean(), "other_context": -high[subset].mean()}}
     rows.extend(_contrast(restricted, d, fixed, "same_rating_debug", "gap"))
-    # Check whether the contrast persists after accounting for concurrent reports.
     checks = f.AIWorkNext.fillna("").str.split(";")
     extended = pd.get_dummies(f[["AISentiment", "AITrust", "JobDifficulty", "JobSat"]].astype(
                               "string").fillna("Missing"),

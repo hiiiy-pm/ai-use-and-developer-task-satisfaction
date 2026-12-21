@@ -1,5 +1,3 @@
-"""Generate publication figures from aggregate survey counts and fitted estimates."""
-
 import matplotlib
 import numpy as np
 import pandas as pd
@@ -10,7 +8,6 @@ from matplotlib.colors import to_rgb
 from matplotlib.patches import PathPatch, Rectangle
 from matplotlib.path import Path
 
-# Physical dimensions are in points. All five figures have a 190 mm design width.
 W = 190 * 72 / 25.4
 INK, SUB = "#142A36", "#405461"
 RULE, LIGHT = "#CBD5D9", "#EEF3F5"
@@ -96,7 +93,6 @@ def _tasks(main, r, folder):
     _head(ax, 3, 11, "a", "All eligible ratings")
     _head(ax, 311, 11, "b", "Paired with implementation")
     _line(ax, 301, 3, 301, 217)
-    # Adjacent swatches distinguish both strengths of decline and improvement.
     for x, label, colors in [(4, "Decline", [COPPER, GOLD]), (88, "No change", ["#D6DFE4"]),
                              (173, "Improvement", [LAGOON, SEA])]:
         for j, c in enumerate(colors):

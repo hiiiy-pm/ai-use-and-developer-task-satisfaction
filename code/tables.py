@@ -92,7 +92,7 @@ Context & $n$ & Implementation & Other tasks & $D>0$ & $D=0$ & $D<0$\\
     ),
     "12": (
         r"""\begin{table}[!htbp]\centering\small\caption{Additional exploratory direct contrasts (percentage points).}\label{tab:exploratory}\begin{tabularx}{\linewidth}{@{}Xlll@{}}\toprule Contrast & Estimate & 95\% CI & Holm $p$\\\midrule """,
-        r"""\bottomrule\end{tabularx}\par\smallskip\footnotesize\raggedright Six additional contrasts form a separate family. The two primary tests are unchanged.\end{table}""",
+        r"""\bottomrule\end{tabularx}\par\smallskip\footnotesize\raggedright Six additional contrasts form a separate family.\end{table}""",
     ),
     "13": (
         r"""\begin{table}[!htbp]\centering\small\caption{Differences from optional use by eligibility and adjustment (percentage points with pointwise 95\% intervals).}\label{tab:elig}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}\toprule Eligibility & Adjustment & $n$ & Expected & Evaluated\\\midrule """,
@@ -102,7 +102,7 @@ Context & $n$ & Implementation & Other tasks & $D>0$ & $D=0$ & $D<0$\\
     ),
     "A1": (
         r"""\begin{table}[!htbp]\centering\normalsize\caption{Supplementary estimates and diagnostics.}\label{tab:diagnostics}\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.19\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule Analysis & Result & Comparison and interpretation\\\midrule """,
-        r"""\bottomrule\end{tabularx}\par\smallskip pp denotes percentage points. BH denotes Benjamini--Hochberg adjustment. Brackets indicate 95\% intervals unless stated otherwise. These results do not redefine the two primary context contrasts.\end{table}
+        r"""\bottomrule\end{tabularx}\par\smallskip pp denotes percentage points. BH denotes Benjamini--Hochberg adjustment. Brackets indicate 95\% intervals unless stated otherwise.\end{table}
 """,
     ),
     "A2": (
